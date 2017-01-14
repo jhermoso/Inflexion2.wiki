@@ -1,6 +1,6 @@
 **Module architecture**
 
-Every module has a DDD architecture based where every project has a set of responsibilities. 
+Every module has a DDD architecture where every project has a fixed set of responsibilities. 
 
   Layer 03. Domain
   This layer is for the business classes. The project Domain is for common classes and services. The project Domain.Data is for enums and any kind of business data so would be possible to reference from Front End projects avoiding the duplication.
