@@ -1,21 +1,24 @@
-**Module architecture**
+#**Module architecture**
 
 Every module has a DDD architecture where every project has a fixed set of responsibilities. 
 
-  Layer 03. Domain
+##Layer 03. Domain
+
   This layer is for the business classes. The project Domain is for common classes and services. The project Domain.Data is for enums and any kind of business data so would be possible to reference from Front End projects avoiding the duplication.
     Layer Projects:
     [Company].[Product].[BoundedContext].Domain
     [Company].[Product].[BoundedContext].Domain.Data
 
-  04. Infrastructure
+##Layer 04. Infrastructure
+
 This layer is for the repository classes is divided in two projects Infrastructure where are the classes to access to the Databases or any other system to save data. the Acces to the databases is made with an ORM always in mode Code first independently of the ORM chosen (Entity Framework or NHibernate). The second project is for language resources so the modules can be used with different languages.
 
     Layer Projects:
     [Company].[Product].[BoundedContext].Infrastructure
     [Company].[Product].[BoundedContext].Infrastructure.Resources
     
-  02. Application
+##Layer 02. Application
+
 This Layer implements the communications with the frontends with WCF. 
 The application project holds the mappers and the wrapper classes for services. The mappers convert the object info from the business classes into DTOs these DTOs are used only to move info from domain to the front end.
 The Application.Dtos project holds the transport classes.
@@ -30,7 +33,7 @@ The Application.WcfClient project holds the WCF client to communicate with WCF s
     [Company].[Product].[BoundedContext].Application.WcfService
     [Company].[Product].[BoundedContext].Application.WcfService.Contracts
     
-  01. FrontEnd
+##Layer 01. FrontEnd
   In the front end layer there is one implementation for WPF based on Prism. The project Wpf startup holds the bootstraper from PRISM. WPF Resources Project has multilanguage resources only for the front end. WPfModule holds a PRISM module. The dll from this project is read dynamically on run time like a plugin.
     Wpf
       Layer Projects:
