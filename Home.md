@@ -5,6 +5,7 @@ Every module has a DDD architecture where every project has a fixed set of respo
 ##Layer 03. Domain
 
   This layer is for the business classes. The project Domain is for common classes and services. The project Domain.Data is for enums and any kind of business data so would be possible to reference from Front End projects avoiding the duplication.
+
     Layer Projects:
     [Company].[Product].[BoundedContext].Domain
     [Company].[Product].[BoundedContext].Domain.Data
