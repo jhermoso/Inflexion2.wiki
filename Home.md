@@ -1,6 +1,6 @@
 #**Module architecture**
 
-Every module has a DDD architecture where every project has a fixed set of responsibilities. 
+Every module has a DDD architecture where every project has a fixed set of responsibilities. The most common order to write the artifacts of every "bounded context"/"module" is:
 
 ##Layer 03. Domain
 
