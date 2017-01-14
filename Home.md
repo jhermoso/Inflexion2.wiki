@@ -35,8 +35,8 @@ The Application.WcfClient project holds the WCF client to communicate with WCF s
     
 ##Layer 01. FrontEnd
   In the front end layer there is one implementation for WPF based on Prism. The project Wpf startup holds the bootstraper from PRISM. WPF Resources Project has multilanguage resources only for the front end. WPfModule holds a PRISM module. The dll from this project is read dynamically on run time like a plugin.
-    Wpf
-      Layer Projects:
+
+      WPF Layer Projects:
       [Company].[Product].[BoundedContext].FrontEnd.WpfModule
       [Company].[Product].[BoundedContext].FrontEnd.WpfResources
       [Company].[Product].[BoundedContext].FrontEnd.WpfStartUp
