@@ -30,14 +30,16 @@ To simplify the first Entity will be also an Aggregate root.
 Then our first entity and root aggregate will be "Person". and will have a property with "name"
 for this entity we have to write first their interface in the file "IPerson". 
 
-`namespace Atento.Suite.Shared.Domain
-{
-    using System;
-    public interface IPerson : Inflexion2.Domain.IAggregateRoot<IPersona, Int32> 
+`
+    namespace Atento.Suite.Shared.Domain
     {
-        string Name{ get; set; }
-    } 
-}`
+        using System;
+        public interface IPerson : Inflexion2.Domain.IAggregateRoot<IPersona, Int32> 
+        {
+            string Name{ get; set; }
+        } 
+    }
+`
 
 
 note: the code is without remarks to simplify, the real example can have more remarks and members.
@@ -51,19 +53,22 @@ This interface is a marking interface that is telling:
 
 After that, we have to write the repository contract wich is even more simple.
 
-`namespace Atento.Suite.Shared.Domain
-{
-    using System;
-    using Inflexion2.Domain;
+`
+    namespace Atento.Suite.Shared.Domain
+   {
+       using System;
+       using Inflexion2.Domain;
 
-    public interface IPersonaRepository : IRepository<Persona, Int32>
-    {
-    } 
-} `
+       public interface IPersonaRepository : IRepository<Persona, Int32>
+       {
+       } 
+   } 
+`
 
 The next step is to implement the entity interface.
-`namespace Atento.Suite.Shared.Domain
-{
+`
+   namespace Atento.Suite.Shared.Domain
+   {
     using System;   
     using Atento.Suite.Shared.Infrastructure.Resources;
     using System.ComponentModel.DataAnnotations;
@@ -89,7 +94,7 @@ The next step is to implement the entity interface.
              set;
         }
     }
-}
+ }
 `
 
 What does mean this code?
