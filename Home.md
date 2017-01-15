@@ -1,6 +1,6 @@
 #**Module architecture**
 
-Every module has a DDD architecture where every project has a fixed set of responsibilities. The diagram shows the architecture design, every module.
+Every module has a DDD architecture where every project has a fixed set of responsibilities. The diagram shows the architecture design, every module where the cross cutting layers are soported by the framework.
 
 ![](https://github.com/jhermoso/Inflexion2/blob/master/00-Assets/Inflexion2Architecture.png)
 The most common order to write the artifacts of every "bounded context"/"module" is:
