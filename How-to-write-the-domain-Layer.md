@@ -30,14 +30,22 @@ To simplify the first Entity will be also an Aggregate root.
 Then our first entity and root aggregate will be "Person". and will have a property with "name"
 for this entity we have to write first their interface in the file "IPerson". 
 
-`namespace Atento.Suite.Shared.Domain
+`
+namespace Atento.Suite.Shared.Domain
 {
+
     using System;
-    public interface IPerson : Inflexion2.Domain.IAggregateRoot<IPersona, Int32> 	
+
+    public interface IPerson : Inflexion2.Domain.IAggregateRoot<IPersona, Int32> 
+	
     {
+
         string Name{ get; set; }
+
     } 
-}`
+
+}
+`
    note: the code is without remarks to simplify, the real example can have more remarks and members.
 
 This interface is a marking interface that is telling:
