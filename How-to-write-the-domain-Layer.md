@@ -15,7 +15,6 @@ this is a DDD concept that means that if you have several entities with a compos
 for more information you can consult:
 [https://vaughnvernon.co/?p=926](https://vaughnvernon.co/?p=926)
 
-
 ## What is a "Business Entity" 
 
 Below an "Entity" is defined like a class with an object value that works like unique identification for the whole live cycle of their objects. A business entity is something more complex is an entity which has common business necessities like security. But, this security is divided on traceability, auditing, security and monitoring. These concepts are translated to the class by their owns object values. And the framework is designed to help in their implementation.
@@ -28,18 +27,16 @@ These examples are written following the principal to write the code interface o
 
 To simplify the first Entity will be also an Aggregate root.
 Then our first entity and root aggregate will be "Person". and will have a property with "name"
-for this entity we have to write first their interface in the file "IPerson". 
+for this entity we have to write first their interface in the file "IPerson".  
 
-` 
-   namespace Atento.Suite.Shared.Domain  
-   {  
-      using System;  
-      public interface IPerson : Inflexion2.Domain.IAggregateRoot<IPersona, Int32>  
-      {  
-         string Name{ get; set; }  
-      }  
-   } 
-` 
+  namespace Atento.Suite.Shared.Domain
+  {
+      using System;
+      public interface IPerson : Inflexion2.Domain.IAggregateRoot<IPersona, Int32>
+      {
+         string Name{ get; set; }
+      }
+  }
 
 note: the code is without remarks to simplify, the real example can have more remarks and members.
 
@@ -48,21 +45,18 @@ This interface is a marking interface that is telling:
 1. Their interface is using a generic interface from Inflexion2.Domain.IAggregateRoot<>
 1. The parameters of this generic interface are the own interface and the type of Id that we want to use for this entity. In this case, the type of id is "int" but would be better to use always "guid".
 
-   NOTE: the reason because inflexion2 use the own reference in the generics is to facilitate the reflexion operations.
+NOTE: the reason because inflexion2 use the own reference in the generics is to facilitate the reflexion operations.
 
-After that, we have to write the repository contract wich is even more simple.
+After that, we have to write the repository contract wich is even more simple.  
 
-`
-    namespace Atento.Suite.Shared.Domain
-   {
-       using System;
-       using Inflexion2.Domain;
-
-       public interface IPersonaRepository : IRepository<Persona, Int32>
-       {
-       } 
-   } 
-`
+   namespace Atento.Suite.Shared.Domain   
+   {   
+       using System;   
+       using Inflexion2.Domain;   
+       public interface IPersonaRepository : IRepository<Persona, Int32>   
+       {   
+       }   
+   }   
 
 The next step is to implement the entity interface.
 `
