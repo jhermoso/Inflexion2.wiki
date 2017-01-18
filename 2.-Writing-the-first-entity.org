@@ -36,7 +36,7 @@ After that, we have to write the repository contract wich is even more simple.
        }   
    }   
  #+END_EXAMPLE
-The next step is to implement the entity interface.
+The next step is to implement the root aggregate / entity interface.
  #+BEGIN_EXAMPLE
    namespace Atento.Suite.Shared.Domain
    {
@@ -72,3 +72,21 @@ What does mean this code?
 1. First, the class is partial and serializable. Is partial to allow code generation in the future and is serializable because the domain has value when "travel".
 1. Second, the entity inheritance from the generic object "Inflexion2.Domain.AggregateRoot<Persona, Int32>" and from the beloved interface "IPersona". you can observe that the object AggregateRoot is very similar to the interface IAggregateRoot for obvious reasons.
 1. Third, there are implemented at least 2 constructors and all of them are always "protected internal" because the responsibility of the creation of any entity lays on the "factory" (consult factory pattern and their relationship with DDD for more information). The first constructor is a parameterless constructor and the second has like parameter only those attributes whose can't be null.
+
+The next step is to implement "Entity's Factory". The factory has the responsibility of creating the objects of root aggregates or entities. From a design point of view, an aggregate is more complex than an entity because of means a composition of entities the factories standardize the instantiation of the objects, provides encapsulation and adds an abstraction layer protecting avoiding the insertion of dependencies between entities.
+
+#+BEGIN_EXAMPLE
+namespace Atento.Suite.Shared.Domain
+{
+  static PersonFactory()
+  {
+  }
+
+  public static Person Create(  string name  )
+  {
+     Persona EntityPerson = new Person(  name );
+     return EntityPerson;
+  }
+}
+#+END_EXAMPLE
+
