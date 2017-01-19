@@ -3,7 +3,7 @@ These examples are written following the principal to write the code interface o
 
 To simplify the first Entity will be also an Aggregate root.
 Then our first entity and root aggregate will be "Person". and will have a property with "name"
-for this entity we have to write first their interface in the file "IPerson".
+for this entity, we have to write first their interface in the file "IPerson".
 
 #+BEGIN_EXAMPLE
   namespace Atento.Suite.Shared.Domain
@@ -90,3 +90,24 @@ namespace Atento.Suite.Shared.Domain
 }
 #+END_EXAMPLE
 
+The last step to write this domain entity is to write their specifications. The specification is an implementation of the pattern specification used to search and filter in the collections of one entity. The use of this pattern adds a layer to write the search and filters independently of the ORM (Entity Framework, NHibernate, or others.) and also to be independet of the database o repository system used.
+An example of this implementation is:
+
+#+BEGIN_EXAMPLE
+namespace Atento.Suite.Shared.Domain
+{
+  using Inflexion2.Domain.Specification;
+  public static class PersonSpecifications
+  {
+    public static Inflexion2.Domain.Specification.ISpecification<IPerson> PersonByName(string name)
+    {
+      ISpecification<IPerson> specification = new DirectSpecification<IPerson>(e => e.Name == name);
+      return specification;
+    }    
+  }
+}
+#+END_EXAMPLE
+
+note: you can see that is possible to write the method PersonByname in only one line, but the compiler makes this optimization automatically for you. the difference is that is easiest to read and easiest to debug.
+
+You are very near to finish your domain, the domain will be finish when you write the tests. :-)
