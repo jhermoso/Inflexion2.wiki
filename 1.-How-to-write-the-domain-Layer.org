@@ -21,6 +21,6 @@ Below an "Entity" is defined like a class with an object value that works like u
 *** Anemic model
 inflexion2 is designed to avoid the anemic model, this means that the entities are classes that hold all the functionality through methods. So the classes are not only data holders, the domain classes are only responsible for the manipulation of their own data/attributes.
 
-
-
+*** Contracts
+From my point of view, one of the best things of inflexion2 is that from the beginning has been designed to use Code Contracts. With this technology is very easy to implement preconditions, postconditions fro the methods and invariants for the entities. And this will help to write the testing through Intellitest.
 
