@@ -1,4 +1,5 @@
 Microsoft .net Framework 4.5.1
+Microsoft Ribbon
 
 Prism 4.1
 Prism Unity Extensions 4.1
@@ -17,6 +18,7 @@ FluentNhibernate
 
 AvalonDock
 
+WPF toolkit
 ExtendedWpfToolkit
 
 Mvvvm Validation
