@@ -42,6 +42,7 @@ Microsoft MSDN [http://msdn.microsoft.com/es-es/library/dd286595.aspx](http://ms
 Microsoft MSDN [http://msdn.microsoft.com/es-es/library/dd286683.aspx](http://msdn.microsoft.com/es-es/library/dd286683.aspx)
 
 **Front End**
+
 PRISM. The design of the front end layer is based mainly on the indications of this article.
 [https://www.codeproject.com/Articles/165376/A-Prism-Application-Checklist](https://www.codeproject.com/Articles/165376/A-Prism-Application-Checklist)
 
