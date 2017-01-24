@@ -29,7 +29,7 @@ namespace Atento.Suite.Shared.Application
     }
 #+END_EXAMPLE
 
-and their implemantation, 
+and their implementation, 
 
 #+BEGIN_EXAMPLE
 namespace Atento.Suite.Shared.Application
@@ -61,4 +61,47 @@ public class PersonaMapper : IPersonaMapper
     } 
 }
 #+END_EXAMPLE
+
+
+After that, we need the interface for the application services
+#+BEGIN_EXAMPLE
+namespace Atento.Suite.Shared.Application
+{
+
+    using System.Collections.Generic;
+    using System;
+	using Inflexion2.Domain;
+    using Inflexion2.Application.DataTransfer.Core;
+    using Inflexion2.Application;
+    using Atento.Suite.Shared.Application.Dtos;
+
+    /// <summary>
+	///  .en Define the contract for the entity's administration services.
+    ///  .es Define el contrato para los servicios de administración de la entidad.
+    /// de tipo <see cref="Atento.Suite.Shared.Application.IPersonaServices"/>.
+    /// </summary>
+    public interface IPersonaServices 
+    {
+        /// Función encargada del borrado de una entidad de tipo Persona.
+        bool Delete( Int32 PersonaId);
+
+        /// Función encargada de obtener todas las entidades de tipo Persona.
+        IEnumerable<PersonaDto> GetAll( );
+
+        /// Recupera una lista paginada de entidades Persona, según la especificación indicada.
+        PagedElements<PersonaDto> GetPaged(SpecificationDto specificationDto);
+
+        /// Función encargada de obtener una entidad Persona de acuerdo a
+        PersonaDto GetById( Int32 personaId);
+
+        /// Actualiza una determinada entidad Persona.
+        bool Update(PersonaDto personaDto);
+    } 
+} 
+#+END_EXAMPLE
+
+  One *important* detail about this code is that you can find read methods, delete methods and update methods (because is an entity the object values don't have update methods) but there is not a creation method because remember that the responsibility of creating a root aggregate or an entity or even an object value belongs to their *factory*.
+
+
+
 
