@@ -100,7 +100,7 @@ namespace Atento.Suite.Shared.Application
 } 
 #+END_EXAMPLE
 
-  One *important* detail about this code is that you can find read methods, delete methods and update methods (because is an entity the object values don't have update methods) but there is not a creation method because remember that the responsibility of creating a root aggregate or an entity or even an object value belongs to their *factory*.
+  One *important* detail about this code is that you can find read methods, delete methods and update methods (because is an entity the object values don't have update methods) but there is not a creation method because remember this   responsibility of creating a root aggregate or an entity or even an object value belongs to their *factory*.
 
 
 
