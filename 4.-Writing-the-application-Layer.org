@@ -1,0 +1,65 @@
+In the application layer the list of artifacts by project are:
+
+**Application**
+The app.config file with the conecction string and the entity framework.
+
+For every aggregate root there is one folder with 4 artifacts.
+
+* Mapper interface
+* Mapper implementation
+* Service interface
+* Service implementation
+
+The mapper has the responsibility to move the data from the Domain to the DTOs. The DTOs are in the project of the same name. 
+The responsibility of the DTOs is to move the information from the backend to the Frontend using WCF services under a SOAP architecture.
+
+The services have the responsibility to warp the methods of the repository and the operations of the aggregate roots and service domains.
+
+Writing the Mapper interface is quite easy at least it is necessary to inherit from IDataEntityMapper<[entity name]Dto, I[entity name], [Id type of the entity]>
+
+#+BEGIN_EXAMPLE
+namespace Atento.Suite.Shared.Application
+{
+    using System;
+    using Inflexion2.Application.Core;
+    using Atento.Suite.Shared.Application.Dtos;
+    using Atento.Suite.Shared.Domain;
+
+    public interface IPersonMapper : IDataEntityMapper<PersonDto, IPerson, Int32>
+    {
+    }
+#+END_EXAMPLE
+
+and their implemantation, 
+
+#+BEGIN_EXAMPLE
+namespace Atento.Suite.Shared.Application
+{
+public class PersonaMapper : IPersonaMapper
+    {
+        // parameterless constructor
+        public PersonaMapper()
+        {
+        } 
+
+        public PersonaDto EntityMapping(IPersona entityPerson)
+        {
+            // precondition
+            if (entityPerson == null)
+            {
+                // Error.
+                throw new System.ArgumentNullException("entityPerson");
+            }
+
+            // answer object.
+            PersonDto dtoPerson = new PersonDto();
+            // Mapping every property.
+            dtoPerson.Id = entityPersona.Id;
+            dtoPerson.Name = entityPerson.Name;
+            //return result
+            return dtoPersona;
+        } 
+    } 
+}
+#+END_EXAMPLE
+
