@@ -1,6 +1,6 @@
 In the application layer the list of artifacts by project are:
 
-**Application**
+*Application*
 The app.config file with the conecction string and the entity framework.
 
 For every aggregate root there is one folder with 4 artifacts.
