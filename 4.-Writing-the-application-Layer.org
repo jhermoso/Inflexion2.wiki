@@ -1,9 +1,8 @@
 In the application layer the list of artifacts by project are:
 
-*Application*
-The app.config file with the conecction string and the entity framework.
+The *app.config* file with the connection string and the entity framework.
 
-For every aggregate root there is one folder with 4 artifacts.
+And for every aggregate root, there is one folder with 4 artifacts.
 
 1. Mapper interface
 1. Mapper implementation
