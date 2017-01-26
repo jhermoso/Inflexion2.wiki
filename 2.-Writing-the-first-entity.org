@@ -118,4 +118,4 @@ namespace Atento.Suite.Shared.Domain
 
 note: you can see that is possible to write the method PersonByname in only one line, but the compiler makes this optimization automatically for you. the difference is that is easiest to read and easiest to debug.
 
-You are very near to finish your domain, the domain will be finish when you write the tests. :-)
+You are very near to finish your domain, the domain will be finish when you write the tests. :-) But if you are using visual studio 2015 enterprise with Code contracts you can get help from intellitest to build the testing. 
