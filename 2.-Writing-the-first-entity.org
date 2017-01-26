@@ -72,6 +72,14 @@ What does mean this code?
 1. First, the class is partial and serializable. Is partial to allow code generation in the future and is serializable because the domain has value when "travel".
 1. Second, the entity inheritance from the generic object "Inflexion2.Domain.AggregateRoot<Persona, Int32>" and from the beloved interface "IPersona". you can observe that the object AggregateRoot is very similar to the interface IAggregateRoot for obvious reasons.
 1. Third, there are implemented at least 2 constructors and all of them are always "protected internal" because the responsibility of the creation of any entity lays on the "factory" (consult factory pattern and their relationship with DDD for more information). The first constructor is a parameterless constructor and the second has like parameter only those attributes whose can't be null.
+1. The property "Name" is preceded of to Data Annotations to mark some restrictions, the first one is that this property is required so can't be null. The second is to help that the maximum length allowed to this is limited to 80 chars. 
+
+#+BEGIN_QUOTE
+ *Important*. The property name has been implemented in this example with "get" and "set", but there is better options to implement the properties. 
+ The first option is to use a "private set"  but the best option under a strict point of view in DDD is to use only get, and add a method to modify or delete and create the property.
+private set allows to use one constructor to create the value, and so to be created through the factory. But the third options gives more chances to use a CQRS later, the price is that you need to do more work. 
+#+END_QUOTE
+
 
 The next step is to implement "Entity's Factory". The factory has the responsibility of creating the objects of root aggregates or entities. From a design point of view, an aggregate is more complex than an entity because of means a composition of entities the factories standardize the instantiation of the objects, provides encapsulation and adds an abstraction layer protecting avoiding the insertion of dependencies between entities.
 
